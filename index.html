@@ -1,498 +1,565 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Md Jahidul Kabir | Finance Researcher</title>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --primary: #1a3a5c;
-      --accent: #2563eb;
-      --accent-light: #dbeafe;
-      --text: #1e293b;
-      --muted: #64748b;
-      --border: #e2e8f0;
-      --bg: #f8fafc;
-      --white: #ffffff;
-      --green: #059669;
-      --amber: #d97706;
-    }
-    html { scroll-behavior: smooth; }
-    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg); line-height: 1.7; }
-
-    /* NAV */
-    nav {
-      position: sticky; top: 0; z-index: 100;
-      background: var(--white); border-bottom: 1px solid var(--border);
-      padding: 0 2rem;
-      display: flex; align-items: center; justify-content: space-between;
-      height: 60px;
-    }
-    .nav-brand { font-weight: 700; font-size: 1rem; color: var(--primary); text-decoration: none; }
-    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
-    .nav-links a { text-decoration: none; font-size: 0.875rem; color: var(--muted); font-weight: 500; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--accent); }
-    .nav-toggle { display: none; background: none; border: none; cursor: pointer; font-size: 1.4rem; color: var(--primary); }
-
-    /* HERO */
-    .hero {
-      background: linear-gradient(135deg, #1a3a5c 0%, #1e4d8c 60%, #2563eb 100%);
-      color: white; padding: 5rem 2rem 4rem;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .hero-inner {
-      max-width: 900px; width: 100%;
-      display: flex; align-items: center; gap: 3rem;
-    }
-    .avatar {
-      width: 140px; height: 140px; border-radius: 50%;
-      background: rgba(255,255,255,0.15);
-      border: 3px solid rgba(255,255,255,0.4);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 3rem; font-weight: 700; color: white;
-      flex-shrink: 0;
-    }
-    .hero-text h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 0.4rem; }
-    .hero-text .subtitle { font-size: 1.05rem; opacity: 0.85; margin-bottom: 1rem; }
-    .hero-text .institution { font-size: 0.9rem; opacity: 0.7; margin-bottom: 1.5rem; }
-    .hero-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .badge {
-      padding: 0.3rem 0.75rem; border-radius: 999px;
-      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
-      font-size: 0.8rem; font-weight: 500;
-    }
-    .hero-actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap; }
-    .btn {
-      padding: 0.55rem 1.25rem; border-radius: 8px; font-size: 0.875rem;
-      font-weight: 600; text-decoration: none; display: inline-block; transition: all 0.2s; cursor: pointer;
-    }
-    .btn-white { background: white; color: var(--accent); border: 2px solid white; }
-    .btn-white:hover { background: transparent; color: white; }
-    .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.5); }
-    .btn-outline:hover { background: rgba(255,255,255,0.15); border-color: white; }
-
-    /* SECTIONS */
-    section { max-width: 900px; margin: 0 auto; padding: 4rem 2rem; }
-    .section-title {
-      font-size: 1.4rem; font-weight: 700; color: var(--primary);
-      margin-bottom: 2rem; padding-bottom: 0.75rem;
-      border-bottom: 3px solid var(--accent-light);
-      display: flex; align-items: center; gap: 0.5rem;
-    }
-    .section-title span { font-size: 1.3rem; }
-
-    /* ABOUT */
-    .about-text { font-size: 1rem; color: var(--text); line-height: 1.8; }
-
-    /* CARDS */
-    .card {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: 12px; padding: 1.5rem;
-      margin-bottom: 1.25rem;
-    }
-    .card-title { font-size: 1rem; font-weight: 600; color: var(--primary); margin-bottom: 0.25rem; }
-    .card-subtitle { font-size: 0.875rem; color: var(--muted); margin-bottom: 0.75rem; }
-    .card-meta { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
-    .meta-badge {
-      padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.78rem; font-weight: 600;
-    }
-    .meta-gpa { background: #dcfce7; color: #15803d; }
-    .meta-year { background: var(--accent-light); color: var(--accent); }
-    .card-bullets { margin-top: 0.75rem; padding-left: 1.25rem; font-size: 0.9rem; color: var(--muted); }
-    .card-bullets li { margin-bottom: 0.3rem; }
-
-    /* RESEARCH */
-    .pub-card {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: 12px; padding: 1.25rem 1.5rem;
-      margin-bottom: 1rem;
-      border-left: 4px solid var(--accent);
-    }
-    .pub-card.under-review { border-left-color: var(--amber); }
-    .pub-number { font-size: 0.78rem; font-weight: 700; color: var(--accent); margin-bottom: 0.3rem; }
-    .pub-card.under-review .pub-number { color: var(--amber); }
-    .pub-title { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; line-height: 1.5; }
-    .pub-journal { font-size: 0.85rem; color: var(--muted); font-style: italic; }
-    .pub-status {
-      display: inline-block; margin-top: 0.5rem;
-      padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
-    }
-    .status-published { background: #dcfce7; color: #15803d; }
-    .status-review { background: #fef3c7; color: #92400e; }
-    .status-submitted { background: #e0f2fe; color: #075985; }
-
-    /* INTERESTS GRID */
-    .interests-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem;
-    }
-    .interest-tag {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: 10px; padding: 0.75rem 1rem;
-      font-size: 0.875rem; font-weight: 500; color: var(--primary);
-      text-align: center;
-    }
-
-    /* SKILLS */
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.25rem; }
-    .skill-group { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
-    .skill-group h4 { font-size: 0.875rem; font-weight: 600; color: var(--accent); margin-bottom: 0.75rem; }
-    .skill-group ul { list-style: none; }
-    .skill-group li { font-size: 0.875rem; color: var(--text); padding: 0.2rem 0; }
-    .skill-group li::before { content: "▸ "; color: var(--accent); }
-
-    /* TEACHING */
-    .teaching-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-    .teaching-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
-    .teaching-card h4 { font-size: 0.9rem; font-weight: 600; color: var(--primary); margin-bottom: 0.75rem; }
-    .teaching-card ul { list-style: none; }
-    .teaching-card li { font-size: 0.875rem; color: var(--text); padding: 0.25rem 0; border-bottom: 1px solid var(--border); }
-    .teaching-card li:last-child { border-bottom: none; }
-
-    /* CONTACT */
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
-    .contact-item {
-      background: var(--white); border: 1px solid var(--border);
-      border-radius: 12px; padding: 1.25rem;
-      display: flex; flex-direction: column; gap: 0.4rem;
-    }
-    .contact-label { font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
-    .contact-value { font-size: 0.9rem; color: var(--text); font-weight: 500; word-break: break-all; }
-    .contact-value a { color: var(--accent); text-decoration: none; }
-    .contact-value a:hover { text-decoration: underline; }
-
-    /* REFS */
-    .refs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
-    .ref-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
-    .ref-name { font-size: 1rem; font-weight: 600; color: var(--primary); margin-bottom: 0.2rem; }
-    .ref-role { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.75rem; }
-    .ref-quote { font-size: 0.875rem; color: var(--text); font-style: italic; line-height: 1.6; border-left: 3px solid var(--accent-light); padding-left: 0.75rem; }
-
-    /* FOOTER */
-    footer { background: var(--primary); color: rgba(255,255,255,0.7); text-align: center; padding: 2rem; font-size: 0.875rem; }
-    footer a { color: rgba(255,255,255,0.9); }
-
-    /* DIVIDER */
-    .section-divider { border: none; border-top: 1px solid var(--border); }
-
-    /* MOBILE */
-    @media (max-width: 680px) {
-      .hero-inner { flex-direction: column; text-align: center; gap: 1.5rem; }
-      .hero-badges { justify-content: center; }
-      .hero-actions { justify-content: center; }
-      .hero-text h1 { font-size: 1.7rem; }
-      .teaching-grid, .refs-grid { grid-template-columns: 1fr; }
-      nav { padding: 0 1rem; }
-      .nav-links { display: none; }
-      .nav-toggle { display: block; }
-      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: white; border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; gap: 1rem; }
-    }
-  </style>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Md Jahidul Kabir | Finance Researcher</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--primary:#1a3a5c;--accent:#2563eb;--accent-light:#dbeafe;--text:#1e293b;--muted:#64748b;--border:#e2e8f0;--bg:#f8fafc;--white:#fff;--green:#059669;--amber:#d97706;--danger:#dc2626;--purple:#7c3aed}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--text);background:var(--bg);line-height:1.7}
+#loginOverlay{position:fixed;inset:0;background:rgba(0,0,0,0.65);display:flex;align-items:center;justify-content:center;z-index:9999}
+#loginOverlay.hidden{display:none}
+.login-box{background:white;border-radius:16px;padding:2.5rem;width:100%;max-width:380px}
+.login-box h2{font-size:1.3rem;font-weight:700;color:var(--primary);margin-bottom:0.3rem}
+.login-box p{font-size:0.875rem;color:var(--muted);margin-bottom:1.5rem}
+.fg{margin-bottom:1rem}
+.fg label{display:block;font-size:0.78rem;font-weight:600;color:var(--muted);margin-bottom:0.35rem;text-transform:uppercase;letter-spacing:0.05em}
+.fg input{width:100%;padding:0.6rem 0.875rem;border:1px solid var(--border);border-radius:8px;font-size:0.9rem;outline:none;font-family:inherit;transition:border-color 0.2s}
+.fg input:focus{border-color:var(--accent)}
+.btn-login{width:100%;padding:0.7rem;background:var(--accent);color:white;border:none;border-radius:8px;font-size:0.95rem;font-weight:600;cursor:pointer;font-family:inherit}
+.login-err{color:var(--danger);font-size:0.82rem;margin-top:0.5rem;display:none}
+.login-hint{font-size:0.78rem;color:var(--muted);margin-top:1rem;text-align:center}
+#adminBar{background:#1e293b;color:white;padding:0.6rem 1.5rem;display:flex;align-items:center;justify-content:space-between;font-size:0.8rem}
+#adminBar.hidden{display:none}
+.adot{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block;margin-right:6px}
+.abtn{padding:0.35rem 0.9rem;border-radius:6px;border:none;font-size:0.78rem;font-weight:600;cursor:pointer;font-family:inherit}
+.abtn-blue{background:#2563eb;color:white}
+.abtn-green{background:#16a34a;color:white}
+.abtn-gray{background:transparent;color:#94a3b8;border:1px solid #475569}
+.aa{display:flex;gap:0.5rem;align-items:center}
+#editModal{position:fixed;inset:0;background:rgba(0,0,0,0.5);display:flex;align-items:center;justify-content:center;z-index:8888;padding:1rem}
+#editModal.hidden{display:none}
+.mbox{background:white;border-radius:16px;padding:2rem;width:100%;max-width:560px;max-height:90vh;overflow-y:auto}
+.mbox h3{font-size:1.1rem;font-weight:700;color:var(--primary);margin-bottom:1.25rem}
+.mf{margin-bottom:1rem}
+.mf label{display:block;font-size:0.78rem;font-weight:600;color:var(--muted);margin-bottom:0.3rem;text-transform:uppercase;letter-spacing:0.04em}
+.mf input,.mf textarea,.mf select{width:100%;padding:0.55rem 0.75rem;border:1px solid var(--border);border-radius:8px;font-size:0.875rem;outline:none;font-family:inherit;transition:border-color 0.2s}
+.mf textarea{resize:vertical;min-height:90px}
+.mf input:focus,.mf textarea:focus,.mf select:focus{border-color:var(--accent)}
+.ma{display:flex;gap:0.75rem;justify-content:flex-end;margin-top:1.5rem}
+.bcnl{padding:0.5rem 1.25rem;background:transparent;border:1px solid var(--border);border-radius:8px;cursor:pointer;font-family:inherit;font-size:0.875rem}
+.bapp{padding:0.5rem 1.25rem;background:var(--accent);color:white;border:none;border-radius:8px;cursor:pointer;font-family:inherit;font-size:0.875rem;font-weight:600}
+body.edit-mode [data-editable]{outline:2px dashed #93c5fd;outline-offset:2px;cursor:pointer;transition:outline 0.2s}
+body.edit-mode [data-editable]:hover{outline:2px solid var(--accent);background:rgba(37,99,235,0.04)}
+nav{position:sticky;top:0;z-index:100;background:var(--white);border-bottom:1px solid var(--border);padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px}
+.nav-brand{font-weight:700;font-size:1rem;color:var(--primary);text-decoration:none}
+.nav-links{display:flex;gap:1.5rem;list-style:none}
+.nav-links a{text-decoration:none;font-size:0.875rem;color:var(--muted);font-weight:500;transition:color 0.2s}
+.nav-links a:hover{color:var(--accent)}
+.nav-toggle{display:none;background:none;border:none;cursor:pointer;font-size:1.4rem;color:var(--primary)}
+.hero{background:linear-gradient(135deg,#1a3a5c 0%,#1e4d8c 60%,#2563eb 100%);color:white;padding:5rem 2rem 4rem;display:flex;align-items:center;justify-content:center}
+.hero-inner{max-width:900px;width:100%;display:flex;align-items:center;gap:3rem}
+.avatar-wrap{position:relative;flex-shrink:0}
+#heroPhoto{width:140px;height:140px;border-radius:50%;object-fit:cover;border:3px solid rgba(255,255,255,0.4);display:block}
+.avatar-initials{width:140px;height:140px;border-radius:50%;background:rgba(255,255,255,0.15);border:3px solid rgba(255,255,255,0.4);display:flex;align-items:center;justify-content:center;font-size:3rem;font-weight:700;color:white}
+.photo-btn{position:absolute;bottom:4px;right:4px;background:var(--accent);color:white;border:none;border-radius:50%;width:30px;height:30px;font-size:15px;cursor:pointer;display:none;align-items:center;justify-content:center}
+body.edit-mode .photo-btn{display:flex}
+.hero-text h1{font-size:2.2rem;font-weight:700;margin-bottom:0.4rem}
+.hero-text .subtitle{font-size:1.05rem;opacity:0.85;margin-bottom:0.5rem}
+.hero-text .institution{font-size:0.9rem;opacity:0.7;margin-bottom:1rem}
+.hero-badges{display:flex;flex-wrap:wrap;gap:0.5rem;margin-bottom:1.25rem}
+.badge{padding:0.3rem 0.75rem;border-radius:999px;background:rgba(255,255,255,0.15);border:1px solid rgba(255,255,255,0.3);font-size:0.8rem;font-weight:500}
+.hero-actions{display:flex;gap:0.75rem;flex-wrap:wrap}
+.btn{padding:0.55rem 1.25rem;border-radius:8px;font-size:0.875rem;font-weight:600;text-decoration:none;display:inline-block;transition:all 0.2s;border:2px solid transparent;cursor:pointer;font-family:inherit}
+.btn-white{background:white;color:var(--accent);border-color:white}
+.btn-white:hover{background:transparent;color:white}
+.btn-outline{background:transparent;color:white;border-color:rgba(255,255,255,0.5)}
+.btn-outline:hover{background:rgba(255,255,255,0.15);border-color:white}
+section{max-width:900px;margin:0 auto;padding:4rem 2rem}
+.section-title{font-size:1.4rem;font-weight:700;color:var(--primary);margin-bottom:2rem;padding-bottom:0.75rem;border-bottom:3px solid var(--accent-light);display:flex;align-items:center;gap:0.5rem}
+.section-title span{font-size:1.3rem}
+.card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.5rem;margin-bottom:1.25rem;position:relative}
+.card-title{font-size:1rem;font-weight:600;color:var(--primary);margin-bottom:0.25rem}
+.card-subtitle{font-size:0.875rem;color:var(--muted);margin-bottom:0.75rem}
+.card-meta{display:flex;gap:1rem;align-items:center;flex-wrap:wrap}
+.meta-badge{padding:0.2rem 0.6rem;border-radius:6px;font-size:0.78rem;font-weight:600}
+.meta-gpa{background:#dcfce7;color:#15803d}
+.meta-year{background:var(--accent-light);color:var(--accent)}
+.card-bullets{margin-top:0.75rem;padding-left:1.25rem;font-size:0.9rem;color:var(--muted)}
+.card-bullets li{margin-bottom:0.3rem}
+.add-btn{width:100%;padding:0.75rem;border:2px dashed var(--border);border-radius:12px;background:transparent;color:var(--muted);font-size:0.875rem;cursor:pointer;transition:all 0.2s;display:none;font-family:inherit;margin-top:0.5rem}
+body.edit-mode .add-btn{display:block}
+.add-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-light)}
+.del-btn{position:absolute;top:12px;right:12px;background:var(--danger);color:white;border:none;border-radius:6px;padding:0.2rem 0.6rem;font-size:0.75rem;cursor:pointer;display:none;font-family:inherit}
+body.edit-mode .del-btn{display:inline-block}
+.pub-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.25rem 1.5rem;margin-bottom:1rem;border-left:4px solid var(--accent);position:relative}
+.pub-card.review{border-left-color:var(--amber)}
+.pub-number{font-size:0.78rem;font-weight:700;color:var(--accent);margin-bottom:0.3rem}
+.pub-card.review .pub-number{color:var(--amber)}
+.pub-title{font-size:0.95rem;font-weight:600;color:var(--text);margin-bottom:0.4rem;line-height:1.5}
+.pub-journal{font-size:0.85rem;color:var(--muted);font-style:italic;margin-bottom:0.5rem}
+.pub-actions{display:flex;align-items:center;gap:0.75rem;flex-wrap:wrap}
+.pub-status{display:inline-block;padding:0.15rem 0.6rem;border-radius:999px;font-size:0.75rem;font-weight:600}
+.s-pub{background:#dcfce7;color:#15803d}
+.s-rev{background:#fef3c7;color:#92400e}
+.s-sub{background:#ede9fe;color:#5b21b6}
+.pdf-link{display:inline-flex;align-items:center;gap:0.3rem;padding:0.2rem 0.6rem;background:#fee2e2;color:#b91c1c;border-radius:6px;font-size:0.75rem;font-weight:600;text-decoration:none}
+.pdf-upload-btn{display:none;padding:0.2rem 0.6rem;background:var(--accent-light);color:var(--accent);border:1px dashed var(--accent);border-radius:6px;font-size:0.75rem;cursor:pointer;font-family:inherit}
+body.edit-mode .pdf-upload-btn{display:inline-block}
+.interests-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:0.75rem}
+.interest-tag{background:var(--white);border:1px solid var(--border);border-radius:10px;padding:0.75rem 1rem;font-size:0.875rem;font-weight:500;color:var(--primary);text-align:center;position:relative}
+.tag-del{position:absolute;top:4px;right:4px;background:var(--danger);color:white;border:none;border-radius:50%;width:18px;height:18px;font-size:10px;cursor:pointer;display:none;align-items:center;justify-content:center;line-height:1}
+body.edit-mode .tag-del{display:flex}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1.25rem}
+.skill-group{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+.skill-group h4{font-size:0.875rem;font-weight:600;color:var(--accent);margin-bottom:0.75rem}
+.skill-group ul{list-style:none}
+.skill-group li{font-size:0.875rem;color:var(--text);padding:0.2rem 0}
+.skill-group li::before{content:"▸ ";color:var(--accent)}
+.teaching-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.teaching-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.25rem}
+.teaching-card h4{font-size:0.9rem;font-weight:600;color:var(--primary);margin-bottom:0.75rem}
+.teaching-card ul{list-style:none}
+.teaching-card li{font-size:0.875rem;color:var(--text);padding:0.25rem 0;border-bottom:1px solid var(--border)}
+.teaching-card li:last-child{border-bottom:none}
+.diary-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:1.25rem}
+.diary-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.5rem;position:relative;cursor:pointer;transition:border-color 0.2s}
+.diary-card:hover{border-color:var(--accent)}
+.diary-date{font-size:0.75rem;font-weight:600;color:var(--muted);margin-bottom:0.4rem;text-transform:uppercase;letter-spacing:0.05em}
+.diary-title{font-size:1rem;font-weight:600;color:var(--primary);margin-bottom:0.5rem}
+.diary-preview{font-size:0.875rem;color:var(--muted);line-height:1.6;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.diary-mood{display:inline-block;margin-top:0.75rem;padding:0.2rem 0.6rem;border-radius:999px;font-size:0.75rem;font-weight:600}
+.mood-happy{background:#dcfce7;color:#15803d}
+.mood-neutral{background:#f1f5f9;color:#475569}
+.mood-reflective{background:#ede9fe;color:#5b21b6}
+.mood-motivated{background:#fef3c7;color:#92400e}
+.mood-research{background:#dbeafe;color:#1e40af}
+.diary-private-badge{display:inline-block;margin-left:0.5rem;padding:0.2rem 0.5rem;background:#fee2e2;color:#b91c1c;border-radius:999px;font-size:0.72rem;font-weight:600}
+.diary-public-badge{display:inline-block;margin-left:0.5rem;padding:0.2rem 0.5rem;background:#dcfce7;color:#15803d;border-radius:999px;font-size:0.72rem;font-weight:600}
+#diaryReader{position:fixed;inset:0;background:rgba(0,0,0,0.6);display:flex;align-items:center;justify-content:center;z-index:7777;padding:1rem}
+#diaryReader.hidden{display:none}
+.dr-box{background:white;border-radius:16px;padding:2.5rem;width:100%;max-width:640px;max-height:90vh;overflow-y:auto}
+.dr-date{font-size:0.8rem;font-weight:600;color:var(--muted);margin-bottom:0.3rem;text-transform:uppercase;letter-spacing:0.05em}
+.dr-title{font-size:1.5rem;font-weight:700;color:var(--primary);margin-bottom:1.25rem;line-height:1.3}
+.dr-body{font-size:1rem;line-height:1.9;color:var(--text);white-space:pre-wrap}
+.dr-close{float:right;background:none;border:1px solid var(--border);border-radius:8px;padding:0.35rem 0.75rem;cursor:pointer;font-size:0.875rem;font-family:inherit}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:1rem}
+.contact-item{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.25rem;display:flex;flex-direction:column;gap:0.4rem}
+.contact-label{font-size:0.75rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:0.05em}
+.contact-value{font-size:0.9rem;color:var(--text);font-weight:500;word-break:break-all}
+.contact-value a{color:var(--accent);text-decoration:none}
+.refs-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+.ref-card{background:var(--white);border:1px solid var(--border);border-radius:12px;padding:1.5rem;position:relative}
+.ref-name{font-size:1rem;font-weight:600;color:var(--primary);margin-bottom:0.2rem}
+.ref-role{font-size:0.85rem;color:var(--muted);margin-bottom:0.75rem}
+.ref-quote{font-size:0.875rem;color:var(--text);font-style:italic;line-height:1.6;border-left:3px solid var(--accent-light);padding-left:0.75rem}
+footer{background:var(--primary);color:rgba(255,255,255,0.7);text-align:center;padding:2rem;font-size:0.875rem}
+footer a{color:rgba(255,255,255,0.9)}
+.divider{border:none;border-top:1px solid var(--border)}
+#toast{position:fixed;bottom:2rem;right:2rem;background:#1e293b;color:white;padding:0.75rem 1.25rem;border-radius:10px;font-size:0.875rem;font-weight:500;transform:translateY(100px);opacity:0;transition:all 0.3s;z-index:9999;max-width:320px}
+#toast.show{transform:translateY(0);opacity:1}
+@media(max-width:680px){
+  .hero-inner{flex-direction:column;text-align:center;gap:1.5rem}
+  .hero-badges{justify-content:center}
+  .hero-actions{justify-content:center}
+  .hero-text h1{font-size:1.7rem}
+  .teaching-grid,.refs-grid{grid-template-columns:1fr}
+  nav{padding:0 1rem}
+  .nav-links{display:none}
+  .nav-toggle{display:block}
+  .nav-links.open{display:flex;flex-direction:column;position:absolute;top:60px;left:0;right:0;background:white;border-bottom:1px solid var(--border);padding:1rem 1.5rem;gap:1rem}
+  .diary-grid{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
 
-<!-- NAV -->
+<div id="loginOverlay">
+  <div class="login-box">
+    <h2>🔐 Admin Login</h2>
+    <p>Sign in to manage your website</p>
+    <div class="fg"><label>Username</label><input type="text" id="lUser" placeholder="admin"/></div>
+    <div class="fg"><label>Password</label><input type="password" id="lPass" placeholder="password"/></div>
+    <div class="login-err" id="lErr">Incorrect username or password.</div>
+    <button class="btn-login" onclick="doLogin()">Sign In</button>
+    <div class="login-hint">Default: <strong>admin</strong> / <strong>jahidul2024</strong></div>
+    <div style="margin-top:0.75rem;text-align:center"><button onclick="closeLogin()" style="background:none;border:none;color:var(--muted);font-size:0.82rem;cursor:pointer;text-decoration:underline">Continue as visitor</button></div>
+  </div>
+</div>
+
+<div id="editModal" class="hidden">
+  <div class="mbox">
+    <h3 id="mTitle">Edit</h3>
+    <div id="mFields"></div>
+    <div class="ma">
+      <button class="bcnl" onclick="closeModal()">Cancel</button>
+      <button class="bapp" onclick="applyModal()">Save Changes</button>
+    </div>
+  </div>
+</div>
+
+<div id="diaryReader" class="hidden">
+  <div class="dr-box">
+    <button class="dr-close" onclick="closeDiary()">✕ Close</button>
+    <div class="dr-date" id="drDate"></div>
+    <div class="dr-title" id="drTitle"></div>
+    <div class="dr-body" id="drBody"></div>
+  </div>
+</div>
+
+<div id="adminBar" class="hidden">
+  <div><span class="adot"></span><strong>Admin Mode</strong> — Md Jahidul Kabir</div>
+  <div class="aa">
+    <span id="editLbl" style="font-size:0.78rem;color:#94a3b8">Click "Enable Editing" to start</span>
+    <button class="abtn abtn-blue" id="editBtn" onclick="toggleEdit()">✏️ Enable Editing</button>
+    <button class="abtn abtn-green" onclick="saveDownload()">⬇️ Save & Download</button>
+    <button class="abtn abtn-gray" onclick="doLogout()">Logout</button>
+  </div>
+</div>
+
 <nav>
   <a href="#" class="nav-brand">Md Jahidul Kabir</a>
   <ul class="nav-links" id="navLinks">
     <li><a href="#about">About</a></li>
     <li><a href="#education">Education</a></li>
     <li><a href="#research">Research</a></li>
+    <li><a href="#diary">Diary</a></li>
     <li><a href="#teaching">Teaching</a></li>
-    <li><a href="#skills">Skills</a></li>
     <li><a href="#contact">Contact</a></li>
   </ul>
   <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
 </nav>
 
-<!-- HERO -->
 <div class="hero">
   <div class="hero-inner">
-    <div class="avatar">MJ</div>
+    <div class="avatar-wrap">
+      <div class="avatar-initials" id="avatarInit">MJ</div>
+      <img id="heroPhoto" src="" alt="Profile" style="display:none"/>
+      <button class="photo-btn" title="Change Photo" onclick="document.getElementById('photoIn').click()">📷</button>
+      <input type="file" id="photoIn" accept="image/*" style="display:none" onchange="handlePhoto(event)"/>
+    </div>
     <div class="hero-text">
-      <h1>Md Jahidul Kabir</h1>
-      <div class="subtitle">Finance Researcher &nbsp;|&nbsp; Prospective Lecturer</div>
-      <div class="institution">Jagannath University, Dhaka, Bangladesh</div>
-      <div class="hero-badges">
-        <span class="badge">Islamic Finance</span>
-        <span class="badge">Capital Markets</span>
-        <span class="badge">Econometrics</span>
-        <span class="badge">Fintech</span>
-        <span class="badge">Corporate Governance</span>
+      <h1 data-editable onclick="ef(this)">Md Jahidul Kabir</h1>
+      <div class="subtitle" data-editable onclick="ef(this)">Finance Researcher &nbsp;|&nbsp; Prospective Lecturer</div>
+      <div class="institution" data-editable onclick="ef(this)">Jagannath University, Dhaka, Bangladesh</div>
+      <div class="hero-badges" id="heroBadges">
+        <span class="badge" data-editable onclick="ef(this)">Islamic Finance</span>
+        <span class="badge" data-editable onclick="ef(this)">Capital Markets</span>
+        <span class="badge" data-editable onclick="ef(this)">Econometrics</span>
+        <span class="badge" data-editable onclick="ef(this)">Fintech</span>
+        <span class="badge" data-editable onclick="ef(this)">Corporate Governance</span>
       </div>
       <div class="hero-actions">
         <a href="#contact" class="btn btn-white">Contact Me</a>
         <a href="#research" class="btn btn-outline">View Research</a>
+        <a href="#diary" class="btn btn-outline">My Diary</a>
         <a href="CV_Md_Jahidul_Kabir.pdf" download class="btn btn-outline">Download CV</a>
       </div>
     </div>
   </div>
 </div>
 
-<!-- ABOUT -->
 <section id="about">
   <h2 class="section-title"><span>📋</span> About Me</h2>
-  <p class="about-text">
-    I am a finance academic with strong foundations in quantitative research, Islamic finance, and emerging market analysis. My MBA thesis investigated how macroeconomic variables shape Islamic equity performance across OIC Asian markets (2016–2023), positioning me at the intersection of conventional and Shari'ah-compliant financial systems.
-  </p>
-  <p class="about-text" style="margin-top: 1rem;">
-    I have authored and co-authored several peer-reviewed and submitted articles covering capital market anomalies, corporate governance, financial inclusion, and fintech. I am committed to evidence-based pedagogy, integrating econometric software (STATA, SPSS, EViews) into teaching to bridge theory and practice. I am actively seeking a Lecturer position where I can contribute to curriculum development, mentor undergraduate and postgraduate students, and advance scholarly output in finance.
-  </p>
+  <p data-editable onclick="ef(this)" style="font-size:1rem;line-height:1.8;margin-bottom:1rem">I am a finance academic with strong foundations in quantitative research, Islamic finance, and emerging market analysis. My MBA thesis investigated how macroeconomic variables shape Islamic equity performance across OIC Asian markets (2016–2023), positioning me at the intersection of conventional and Shari'ah-compliant financial systems.</p>
+  <p data-editable onclick="ef(this)" style="font-size:1rem;line-height:1.8">I have authored and co-authored several peer-reviewed and submitted articles covering capital market anomalies, corporate governance, financial inclusion, and fintech. I am committed to evidence-based pedagogy, integrating econometric software (STATA, SPSS, EViews) into teaching to bridge theory and practice.</p>
 </section>
 
-<hr class="section-divider">
+<hr class="divider">
 
-<!-- EDUCATION -->
 <section id="education">
   <h2 class="section-title"><span>🎓</span> Education</h2>
-
-  <div class="card">
-    <div class="card-title">Master of Business Administration (MBA) — Finance</div>
-    <div class="card-subtitle">Jagannath University, Dhaka, Bangladesh</div>
-    <div class="card-meta">
-      <span class="meta-badge meta-gpa">GPA: 3.92 / 4.00</span>
-      <span class="meta-badge meta-year">Session: 2022–23 &nbsp;|&nbsp; Credits: 39</span>
-    </div>
-    <ul class="card-bullets">
-      <li><strong>Thesis:</strong> "Balancing Growth and Stability: How Macroeconomic Drivers Shape Islamic Equity Performance in OIC's Asian Markets (2016–2023)"</li>
-      <li>Applied panel data econometrics and time-series regression on cross-country Islamic equity indices.</li>
-      <li>Examined GDP growth, inflation, exchange rate, and interest rate dynamics.</li>
-    </ul>
+  <div id="eduList">
+    <div class="card" data-c="edu"><button class="del-btn" onclick="delCard(this)">✕ Remove</button><div class="card-title" data-editable onclick="ef(this)">Master of Business Administration (MBA) — Finance</div><div class="card-subtitle" data-editable onclick="ef(this)">Jagannath University, Dhaka, Bangladesh</div><div class="card-meta"><span class="meta-badge meta-gpa" data-editable onclick="ef(this)">GPA: 3.92 / 4.00</span><span class="meta-badge meta-year" data-editable onclick="ef(this)">Session: 2022–23 | Credits: 39</span></div><ul class="card-bullets"><li data-editable onclick="ef(this)">Thesis: "Balancing Growth and Stability: How Macroeconomic Drivers Shape Islamic Equity Performance in OIC's Asian Markets (2016–2023)"</li><li data-editable onclick="ef(this)">Applied panel data econometrics and time-series regression on cross-country Islamic equity indices.</li></ul></div>
+    <div class="card" data-c="edu"><button class="del-btn" onclick="delCard(this)">✕ Remove</button><div class="card-title" data-editable onclick="ef(this)">Bachelor of Business Administration (BBA) — Finance</div><div class="card-subtitle" data-editable onclick="ef(this)">Jagannath University, Dhaka, Bangladesh</div><div class="card-meta"><span class="meta-badge meta-gpa" data-editable onclick="ef(this)">GPA: 3.88 / 4.00</span><span class="meta-badge meta-year" data-editable onclick="ef(this)">Session: 2018–19 | Credits: 132</span></div><ul class="card-bullets"><li data-editable onclick="ef(this)">Coursework in Corporate Finance, Investment Analysis, Financial Markets, International Finance, Financial Econometrics, and Banking.</li><li data-editable onclick="ef(this)">Served as Class Representative — leadership and peer facilitation.</li></ul></div>
+    <div class="card" data-c="edu"><button class="del-btn" onclick="delCard(this)">✕ Remove</button><div class="card-title" data-editable onclick="ef(this)">Higher Secondary Certificate (HSC) — Business Studies</div><div class="card-subtitle" data-editable onclick="ef(this)">Dhaka Board</div><div class="card-meta"><span class="meta-badge meta-gpa" data-editable onclick="ef(this)">GPA: 5.00 / 5.00 (A+)</span><span class="meta-badge meta-year" data-editable onclick="ef(this)">Session: 2017–2018 | Board Scholarship</span></div></div>
+    <div class="card" data-c="edu"><button class="del-btn" onclick="delCard(this)">✕ Remove</button><div class="card-title" data-editable onclick="ef(this)">Secondary School Certificate (SSC) — Business Studies</div><div class="card-subtitle" data-editable onclick="ef(this)">Comilla Board</div><div class="card-meta"><span class="meta-badge meta-gpa" data-editable onclick="ef(this)">GPA: 4.94 / 5.00</span><span class="meta-badge meta-year" data-editable onclick="ef(this)">Session: 2015–2016 | Board Scholarship</span></div></div>
   </div>
-
-  <div class="card">
-    <div class="card-title">Bachelor of Business Administration (BBA) — Finance</div>
-    <div class="card-subtitle">Jagannath University, Dhaka, Bangladesh</div>
-    <div class="card-meta">
-      <span class="meta-badge meta-gpa">GPA: 3.88 / 4.00</span>
-      <span class="meta-badge meta-year">Session: 2018–19 &nbsp;|&nbsp; Credits: 132</span>
-    </div>
-    <ul class="card-bullets">
-      <li>Coursework: Corporate Finance, Investment Analysis, Financial Markets, International Finance, Financial Econometrics, and Banking.</li>
-      <li>Served as Class Representative — demonstrating leadership and peer facilitation.</li>
-    </ul>
-  </div>
-
-  <div class="card">
-    <div class="card-title">Higher Secondary Certificate (HSC) — Business Studies</div>
-    <div class="card-subtitle">Dhaka Board</div>
-    <div class="card-meta">
-      <span class="meta-badge meta-gpa">GPA: 5.00 / 5.00 (A+)</span>
-      <span class="meta-badge meta-year">Session: 2017–2018 &nbsp;|&nbsp; Board Scholarship</span>
-    </div>
-  </div>
-
-  <div class="card">
-    <div class="card-title">Secondary School Certificate (SSC) — Business Studies</div>
-    <div class="card-subtitle">Comilla Board</div>
-    <div class="card-meta">
-      <span class="meta-badge meta-gpa">GPA: 4.94 / 5.00</span>
-      <span class="meta-badge meta-year">Session: 2015–2016 &nbsp;|&nbsp; Board Scholarship</span>
-    </div>
-  </div>
+  <button class="add-btn" onclick="addEdu()">+ Add Education</button>
 </section>
 
-<hr class="section-divider">
+<hr class="divider">
 
-<!-- RESEARCH -->
 <section id="research">
   <h2 class="section-title"><span>📄</span> Research Publications</h2>
-
-  <h3 style="font-size:0.9rem; font-weight:600; color:var(--green); margin-bottom:0.75rem; text-transform:uppercase; letter-spacing:0.05em;">Published</h3>
-
-  <div class="pub-card">
-    <div class="pub-number">Publication #1</div>
-    <div class="pub-title">Analysing day-of-the-week effects: A study of stock market performance in Bangladesh</div>
-    <div class="pub-journal">The Cost and Management, Institute of Cost and Management Accountants of Bangladesh (ICMAB), 2024</div>
-    <span class="pub-status status-published">✓ Peer-Reviewed &amp; Published</span>
+  <p style="font-size:0.85rem;color:var(--muted);margin-bottom:1.25rem">Attach your PDF files to each paper so visitors can download them directly.</p>
+  <h3 style="font-size:0.9rem;font-weight:600;color:var(--green);margin-bottom:0.75rem;text-transform:uppercase;letter-spacing:0.05em">Published</h3>
+  <div id="pubPub">
+    <div class="pub-card" data-c="pub"><button class="del-btn" onclick="delCard(this)">✕ Remove</button><div class="pub-number">Publication #1</div><div class="pub-title" data-editable onclick="ef(this)">Analysing day-of-the-week effects: A study of stock market performance in Bangladesh</div><div class="pub-journal" data-editable onclick="ef(this)">The Cost and Management, ICMAB, 2024</div><div class="pub-actions"><span class="pub-status s-pub">✓ Published</span><span class="pdf-holder"></span><button class="pdf-upload-btn" onclick="uploadPDF(this)">📎 Attach PDF</button><input type="file" accept="application/pdf" style="display:none" onchange="attachPDF(event,this)"/></div></div>
   </div>
-
-  <h3 style="font-size:0.9rem; font-weight:600; color:var(--amber); margin:1.5rem 0 0.75rem; text-transform:uppercase; letter-spacing:0.05em;">Under Review / Submitted</h3>
-
-  <div class="pub-card under-review">
-    <div class="pub-number">Publication #2</div>
-    <div class="pub-title">The role of board characteristics in enhancing ROA: An analysis of Bangladesh's listed ceramic firms</div>
-    <div class="pub-journal">Submitted to The Cost and Management (ICMAB)</div>
-    <span class="pub-status status-review">⏳ Under Review</span>
+  <button class="add-btn" onclick="addPub('pubPub','s-pub','✓ Published')">+ Add Published Paper</button>
+  <h3 style="font-size:0.9rem;font-weight:600;color:var(--amber);margin:1.5rem 0 0.75rem;text-transform:uppercase;letter-spacing:0.05em">Under Review / Submitted</h3>
+  <div id="pubRev">
+    <div class="pub-card review" data-c="pub"><button class="del-btn" onclick="delCard(this)">✕ Remove</button><div class="pub-number">Publication #2</div><div class="pub-title" data-editable onclick="ef(this)">The role of board characteristics in enhancing ROA: An analysis of Bangladesh's listed ceramic firms</div><div class="pub-journal" data-editable onclick="ef(this)">Submitted to The Cost and Management (ICMAB)</div><div class="pub-actions"><span class="pub-status s-rev">⏳ Under Review</span><span class="pdf-holder"></span><button class="pdf-upload-btn" onclick="uploadPDF(this)">📎 Attach PDF</button><input type="file" accept="application/pdf" style="display:none" onchange="attachPDF(event,this)"/></div></div>
+    <div class="pub-card review" data-c="pub"><button class="del-btn" onclick="delCard(this)">✕ Remove</button><div class="pub-number">Publication #3</div><div class="pub-title" data-editable onclick="ef(this)">Mobile Banking Adoption and Bank Profitability: Breadth, Depth, and the Mediating Role of Financial Inclusion in Bangladesh</div><div class="pub-journal" data-editable onclick="ef(this)">Submitted to Banks and Bank Systems</div><div class="pub-actions"><span class="pub-status s-sub">📤 Submitted</span><span class="pdf-holder"></span><button class="pdf-upload-btn" onclick="uploadPDF(this)">📎 Attach PDF</button><input type="file" accept="application/pdf" style="display:none" onchange="attachPDF(event,this)"/></div></div>
   </div>
-
-  <div class="pub-card under-review">
-    <div class="pub-number">Publication #3</div>
-    <div class="pub-title">Mobile Banking Adoption and Bank Profitability: Breadth, Depth, and the Mediating Role of Financial Inclusion in Bangladesh</div>
-    <div class="pub-journal">Submitted to Banks and Bank Systems (LLC "Consulting Publishing Company 'Business Perspectives'")</div>
-    <span class="pub-status status-submitted">📤 Submitted</span>
+  <button class="add-btn" onclick="addPub('pubRev','s-rev','⏳ Under Review')">+ Add Paper Under Review</button>
+  <h3 style="font-size:0.9rem;font-weight:600;color:var(--primary);margin:2rem 0 0.75rem;text-transform:uppercase;letter-spacing:0.05em">Research Interests</h3>
+  <div class="interests-grid" id="intGrid">
+    <div class="interest-tag"><button class="tag-del" onclick="this.parentElement.remove()">✕</button><span data-editable onclick="ef(this)">Islamic & Sustainable Finance</span></div>
+    <div class="interest-tag"><button class="tag-del" onclick="this.parentElement.remove()">✕</button><span data-editable onclick="ef(this)">Behavioural Finance</span></div>
+    <div class="interest-tag"><button class="tag-del" onclick="this.parentElement.remove()">✕</button><span data-editable onclick="ef(this)">Financial Technology (Fintech)</span></div>
+    <div class="interest-tag"><button class="tag-del" onclick="this.parentElement.remove()">✕</button><span data-editable onclick="ef(this)">Capital Market Anomalies</span></div>
+    <div class="interest-tag"><button class="tag-del" onclick="this.parentElement.remove()">✕</button><span data-editable onclick="ef(this)">Corporate Governance</span></div>
+    <div class="interest-tag"><button class="tag-del" onclick="this.parentElement.remove()">✕</button><span data-editable onclick="ef(this)">Financial Inclusion</span></div>
+    <div class="interest-tag"><button class="tag-del" onclick="this.parentElement.remove()">✕</button><span data-editable onclick="ef(this)">Emerging Market Finance</span></div>
+    <div class="interest-tag"><button class="tag-del" onclick="this.parentElement.remove()">✕</button><span data-editable onclick="ef(this)">Macroeconomic Policy</span></div>
+    <div class="interest-tag"><button class="tag-del" onclick="this.parentElement.remove()">✕</button><span data-editable onclick="ef(this)">Corporate Finance</span></div>
   </div>
-
-  <h3 style="font-size:0.9rem; font-weight:600; color:var(--primary); margin:2rem 0 0.75rem; text-transform:uppercase; letter-spacing:0.05em;">Research Interests</h3>
-  <div class="interests-grid">
-    <div class="interest-tag">Islamic &amp; Sustainable Finance</div>
-    <div class="interest-tag">Behavioural Finance</div>
-    <div class="interest-tag">Financial Technology (Fintech)</div>
-    <div class="interest-tag">Capital Market Anomalies</div>
-    <div class="interest-tag">Corporate Governance</div>
-    <div class="interest-tag">Financial Inclusion</div>
-    <div class="interest-tag">Emerging Market Finance</div>
-    <div class="interest-tag">Macroeconomic Policy</div>
-    <div class="interest-tag">Corporate Finance</div>
-  </div>
+  <button class="add-btn" style="margin-top:0.75rem" onclick="addInterest()">+ Add Research Interest</button>
 </section>
 
-<hr class="section-divider">
+<hr class="divider">
 
-<!-- TEACHING -->
+<section id="diary">
+  <h2 class="section-title"><span>📓</span> My Diary</h2>
+  <p style="font-size:0.875rem;color:var(--muted);margin-bottom:1.5rem">Personal reflections, research notes, and academic journey. Private entries are only visible when you are logged in as admin.</p>
+  <div id="diaryList" class="diary-grid"></div>
+  <button class="add-btn" id="diaryAddBtn" style="display:none" onclick="openNewDiary()">+ Write New Diary Entry</button>
+</section>
+
+<hr class="divider">
+
 <section id="teaching">
-  <h2 class="section-title"><span>📚</span> Teaching Competencies</h2>
+  <h2 class="section-title"><span>📚</span> Teaching & Experience</h2>
   <div class="teaching-grid">
-    <div class="teaching-card">
-      <h4>Undergraduate — Ready to Teach</h4>
-      <ul>
-        <li>Principles of Finance</li>
-        <li>Corporate Finance</li>
-        <li>Financial Markets &amp; Institutions</li>
-        <li>Banking &amp; Financial Services</li>
-        <li>Investment Analysis &amp; Portfolio Mgmt</li>
-        <li>Business Statistics</li>
-      </ul>
-    </div>
-    <div class="teaching-card">
-      <h4>Postgraduate — Ready to Teach</h4>
-      <ul>
-        <li>Advanced Corporate Finance</li>
-        <li>Research Methods in Finance</li>
-        <li>Islamic Finance &amp; Banking</li>
-        <li>Financial Econometrics</li>
-        <li>Sustainable &amp; ESG Finance</li>
-        <li>Fintech &amp; Digital Banking</li>
-      </ul>
-    </div>
+    <div class="teaching-card"><h4>Undergraduate — Ready to Teach</h4><ul id="ugList"><li data-editable onclick="ef(this)">Principles of Finance</li><li data-editable onclick="ef(this)">Corporate Finance</li><li data-editable onclick="ef(this)">Financial Markets & Institutions</li><li data-editable onclick="ef(this)">Banking & Financial Services</li><li data-editable onclick="ef(this)">Investment Analysis & Portfolio Mgmt</li><li data-editable onclick="ef(this)">Business Statistics</li></ul><button class="add-btn" onclick="addLI('ugList')">+ Add Course</button></div>
+    <div class="teaching-card"><h4>Postgraduate — Ready to Teach</h4><ul id="pgList"><li data-editable onclick="ef(this)">Advanced Corporate Finance</li><li data-editable onclick="ef(this)">Research Methods in Finance</li><li data-editable onclick="ef(this)">Islamic Finance & Banking</li><li data-editable onclick="ef(this)">Financial Econometrics</li><li data-editable onclick="ef(this)">Sustainable & ESG Finance</li><li data-editable onclick="ef(this)">Fintech & Digital Banking</li></ul><button class="add-btn" onclick="addLI('pgList')">+ Add Course</button></div>
   </div>
-
-  <div class="card" style="margin-top:1.5rem;">
-    <div class="card-title">Intern — Banking Operations</div>
-    <div class="card-subtitle">Janata Bank PLC, Mugda Branch, Dhaka &nbsp;|&nbsp; Dec 2023 – Feb 2024</div>
-    <ul class="card-bullets">
-      <li>Supported retail banking operations including account management, loan processing, and transaction verification.</li>
-      <li>Gained practical exposure to banking compliance, regulatory frameworks, and customer service procedures.</li>
-      <li>Applied academic knowledge of financial instruments to real-world banking contexts.</li>
-    </ul>
+  <div style="margin-top:1.5rem" id="expList">
+    <div class="card" data-c="exp"><button class="del-btn" onclick="delCard(this)">✕ Remove</button><div class="card-title" data-editable onclick="ef(this)">Intern — Banking Operations</div><div class="card-subtitle" data-editable onclick="ef(this)">Janata Bank PLC, Mugda Branch, Dhaka | Dec 2023 – Feb 2024</div><ul class="card-bullets"><li data-editable onclick="ef(this)">Supported retail banking including account management, loan processing, and transaction verification.</li><li data-editable onclick="ef(this)">Gained exposure to banking compliance and regulatory frameworks.</li></ul></div>
   </div>
+  <button class="add-btn" onclick="addExp()">+ Add Experience</button>
 </section>
 
-<hr class="section-divider">
+<hr class="divider">
 
-<!-- SKILLS -->
 <section id="skills">
   <h2 class="section-title"><span>🛠</span> Technical Skills</h2>
   <div class="skills-grid">
-    <div class="skill-group">
-      <h4>Econometric Software</h4>
-      <ul>
-        <li>STATA</li>
-        <li>EViews</li>
-        <li>SPSS</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <h4>Simulation Tools</h4>
-      <ul>
-        <li>Oracle Crystal Ball</li>
-        <li>Monte Carlo Simulation</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <h4>Office Productivity</h4>
-      <ul>
-        <li>Microsoft Office Suite</li>
-        <li>Google Workspace</li>
-        <li>Excel (Advanced)</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <h4>Research Methods</h4>
-      <ul>
-        <li>Panel Data Analysis</li>
-        <li>Time-Series Econometrics</li>
-        <li>Survey Design</li>
-        <li>Regression Analysis</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <h4>Academic Writing</h4>
-      <ul>
-        <li>Journal Manuscript Prep</li>
-        <li>APA &amp; AMA Citation</li>
-        <li>Literature Review</li>
-        <li>Research Proposals</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <h4>Languages</h4>
-      <ul>
-        <li>Bangla — Native</li>
-        <li>English — C2 Proficient</li>
-      </ul>
-    </div>
+    <div class="skill-group"><h4>Econometric Software</h4><ul><li>STATA</li><li>EViews</li><li>SPSS</li></ul></div>
+    <div class="skill-group"><h4>Simulation Tools</h4><ul><li>Oracle Crystal Ball</li><li>Monte Carlo Simulation</li></ul></div>
+    <div class="skill-group"><h4>Office Productivity</h4><ul><li>Microsoft Office Suite</li><li>Google Workspace</li></ul></div>
+    <div class="skill-group"><h4>Research Methods</h4><ul><li>Panel Data Analysis</li><li>Time-Series Econometrics</li><li>Regression Analysis</li></ul></div>
+    <div class="skill-group"><h4>Academic Writing</h4><ul><li>Journal Manuscript Prep</li><li>APA & AMA Citation</li><li>Literature Review</li></ul></div>
+    <div class="skill-group"><h4>Languages</h4><ul><li>Bangla — Native</li><li>English — C2 Proficient</li></ul></div>
   </div>
 </section>
 
-<hr class="section-divider">
+<hr class="divider">
 
-<!-- REFERENCES -->
 <section id="references">
   <h2 class="section-title"><span>🏅</span> Academic References</h2>
-  <div class="refs-grid">
-    <div class="ref-card">
-      <div class="ref-name">Dr. Mohammad Monzur Morshed Bhuiya</div>
-      <div class="ref-role">Professor (Grade-II), Department of Finance<br>Jagannath University, Dhaka</div>
-      <div class="ref-quote">"He has consistently demonstrated strong academic performance and a keen interest in financial research. His leadership and commitment to learning are truly commendable."</div>
-    </div>
-    <div class="ref-card">
-      <div class="ref-name">Roushanara Islam</div>
-      <div class="ref-role">Associate Professor, Department of Finance<br>Jagannath University, Dhaka</div>
-      <div class="ref-quote">"His research mindset and disciplined approach set him apart from his peers. He will be a valuable asset in any academic or professional setting he joins."</div>
-    </div>
+  <div class="refs-grid" id="refList">
+    <div class="ref-card" data-c="ref"><button class="del-btn" onclick="delCard(this)">✕ Remove</button><div class="ref-name" data-editable onclick="ef(this)">Dr. Mohammad Monzur Morshed Bhuiya</div><div class="ref-role" data-editable onclick="ef(this)">Professor (Grade-II), Department of Finance, Jagannath University, Dhaka</div><div class="ref-quote" data-editable onclick="ef(this)">"He has consistently demonstrated strong academic performance and a keen interest in financial research."</div></div>
+    <div class="ref-card" data-c="ref"><button class="del-btn" onclick="delCard(this)">✕ Remove</button><div class="ref-name" data-editable onclick="ef(this)">Roushanara Islam</div><div class="ref-role" data-editable onclick="ef(this)">Associate Professor, Department of Finance, Jagannath University, Dhaka</div><div class="ref-quote" data-editable onclick="ef(this)">"His research mindset and disciplined approach set him apart from his peers."</div></div>
   </div>
+  <button class="add-btn" onclick="addRef()">+ Add Reference</button>
 </section>
 
-<hr class="section-divider">
+<hr class="divider">
 
-<!-- CONTACT -->
 <section id="contact">
   <h2 class="section-title"><span>📬</span> Contact</h2>
   <div class="contact-grid">
-    <div class="contact-item">
-      <div class="contact-label">Email</div>
-      <div class="contact-value"><a href="mailto:mdjahidulkabir38@gmail.com">mdjahidulkabir38@gmail.com</a></div>
-    </div>
-    <div class="contact-item">
-      <div class="contact-label">Phone (Mobile)</div>
-      <div class="contact-value"><a href="tel:+8801850471338">+880 1850471338</a></div>
-    </div>
-    <div class="contact-item">
-      <div class="contact-label">LinkedIn</div>
-      <div class="contact-value"><a href="https://linkedin.com/in/md-jahidul-kabir" target="_blank">linkedin.com/in/md-jahidul-kabir</a></div>
-    </div>
-    <div class="contact-item">
-      <div class="contact-label">ResearchGate</div>
-      <div class="contact-value"><a href="https://researchgate.net/profile/Md-Kabir-134" target="_blank">researchgate.net/profile/Md-Kabir-134</a></div>
-    </div>
-    <div class="contact-item">
-      <div class="contact-label">ORCID</div>
-      <div class="contact-value"><a href="https://orcid.org/0009-0004-8089-8697" target="_blank">0009-0004-8089-8697</a></div>
-    </div>
-    <div class="contact-item">
-      <div class="contact-label">Address</div>
-      <div class="contact-value">Commisional Road, Mugda, Dhaka 1214, Bangladesh</div>
-    </div>
+    <div class="contact-item"><div class="contact-label">Email</div><div class="contact-value" data-editable onclick="ef(this)">mdjahidulkabir38@gmail.com</div></div>
+    <div class="contact-item"><div class="contact-label">Phone</div><div class="contact-value" data-editable onclick="ef(this)">+880 1850471338</div></div>
+    <div class="contact-item"><div class="contact-label">LinkedIn</div><div class="contact-value" data-editable onclick="ef(this)">linkedin.com/in/md-jahidul-kabir</div></div>
+    <div class="contact-item"><div class="contact-label">ResearchGate</div><div class="contact-value" data-editable onclick="ef(this)">researchgate.net/profile/Md-Kabir-134</div></div>
+    <div class="contact-item"><div class="contact-label">ORCID</div><div class="contact-value" data-editable onclick="ef(this)">0009-0004-8089-8697</div></div>
+    <div class="contact-item"><div class="contact-label">Address</div><div class="contact-value" data-editable onclick="ef(this)">Commisional Road, Mugda, Dhaka 1214, Bangladesh</div></div>
   </div>
 </section>
 
-<!-- FOOTER -->
 <footer>
-  <p>© 2025 Md Jahidul Kabir &nbsp;|&nbsp; Finance Researcher, Jagannath University</p>
-  <p style="margin-top:0.4rem; font-size:0.8rem;">Dhaka, Bangladesh &nbsp;·&nbsp; <a href="mailto:mdjahidulkabir38@gmail.com">mdjahidulkabir38@gmail.com</a></p>
+  <p>© 2025 Md Jahidul Kabir | Finance Researcher, Jagannath University</p>
+  <p style="margin-top:0.4rem;font-size:0.8rem">Dhaka, Bangladesh</p>
 </footer>
 
+<div id="toast"></div>
+
+<script>
+const AU='admin',AP='jahidul2024';
+let editMode=false,isAdmin=false,curEl=null;
+let diaryEntries=[];
+const MOODS=[{val:'happy',label:'😊 Happy',cls:'mood-happy'},{val:'motivated',label:'🔥 Motivated',cls:'mood-motivated'},{val:'reflective',label:'🤔 Reflective',cls:'mood-reflective'},{val:'research',label:'📊 Research Mode',cls:'mood-research'},{val:'neutral',label:'😐 Neutral',cls:'mood-neutral'}];
+
+function doLogin(){
+  const u=document.getElementById('lUser').value.trim();
+  const p=document.getElementById('lPass').value;
+  if(u===AU&&p===AP){
+    isAdmin=true;
+    document.getElementById('loginOverlay').classList.add('hidden');
+    document.getElementById('adminBar').classList.remove('hidden');
+    document.getElementById('diaryAddBtn').style.display='block';
+    renderDiary();
+    showToast('Welcome! Click "Enable Editing" to start editing.');
+  } else {document.getElementById('lErr').style.display='block';}
+}
+document.getElementById('lPass').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+document.getElementById('lUser').addEventListener('keydown',e=>{if(e.key==='Enter')doLogin();});
+function closeLogin(){document.getElementById('loginOverlay').classList.add('hidden');renderDiary();}
+function doLogout(){isAdmin=false;document.getElementById('adminBar').classList.add('hidden');document.getElementById('diaryAddBtn').style.display='none';if(editMode)toggleEdit();renderDiary();showToast('Logged out.');}
+
+function toggleEdit(){
+  editMode=!editMode;
+  document.body.classList.toggle('edit-mode',editMode);
+  const btn=document.getElementById('editBtn'),lbl=document.getElementById('editLbl');
+  if(editMode){btn.textContent='✅ Editing ON';btn.style.background='#15803d';lbl.textContent='Click any highlighted section to edit';}
+  else{btn.textContent='✏️ Enable Editing';btn.style.background='#2563eb';lbl.textContent='Click "Enable Editing" to start';}
+  renderDiary();
+}
+
+function ef(el){
+  if(!editMode)return;
+  curEl=el;
+  const txt=el.innerText.trim(),long=txt.length>80;
+  document.getElementById('mTitle').textContent='Edit Content';
+  document.getElementById('mFields').innerHTML='<div class="mf"><label>Content</label>'+(long?'<textarea id="mv" rows="5">'+txt+'</textarea>':'<input type="text" id="mv" value="'+txt.replace(/"/g,'&quot;')+'"/>')+'</div>';
+  document.getElementById('editModal').classList.remove('hidden');
+  setTimeout(()=>{const v=document.getElementById('mv');v.focus();if(v.tagName==='INPUT')v.select();},50);
+}
+
+function applyModal(){
+  if(curEl&&curEl.isDiary){
+    const title=document.getElementById('mv_title')?.value?.trim();
+    const body=document.getElementById('mv_body')?.value?.trim();
+    const date=document.getElementById('mv_date')?.value;
+    const mood=document.getElementById('mv_mood')?.value;
+    const priv=document.getElementById('mv_priv')?.checked;
+    if(!title||!body){showToast('Please fill in title and entry.');return;}
+    const entry={title,body,date,mood,priv};
+    if(curEl.idx!==null){diaryEntries[curEl.idx]=entry;}else{diaryEntries.push(entry);}
+    closeModal();renderDiary();showToast('Diary entry saved!');return;
+  }
+  const v=document.getElementById('mv')?.value?.trim();
+  if(v&&curEl)curEl.innerText=v;
+  closeModal();showToast('Saved! Use "Save & Download" when done.');
+}
+
+function closeModal(){document.getElementById('editModal').classList.add('hidden');curEl=null;}
+document.getElementById('editModal').addEventListener('click',e=>{if(e.target===document.getElementById('editModal'))closeModal();});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){closeModal();closeDiary();}
+  const mv=document.getElementById('mv');
+  if(mv&&e.key==='Enter'&&mv.tagName==='INPUT')applyModal();
+});
+
+function handlePhoto(e){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{document.getElementById('avatarInit').style.display='none';const img=document.getElementById('heroPhoto');img.src=ev.target.result;img.style.display='block';};
+  r.readAsDataURL(f);showToast('Photo updated! Save & Download to keep it.');
+}
+
+function uploadPDF(btn){btn.nextElementSibling.click();}
+function attachPDF(e,input){
+  const f=e.target.files[0];if(!f)return;
+  const r=new FileReader();
+  r.onload=ev=>{const holder=input.previousElementSibling;holder.innerHTML='<a class="pdf-link" href="'+ev.target.result+'" download="'+f.name+'">📄 Download PDF</a>';showToast('PDF attached! Save & Download to keep it.');};
+  r.readAsDataURL(f);
+}
+
+function delCard(btn){if(confirm('Remove this item?'))btn.closest('[data-c]').remove();}
+
+function addEdu(){
+  const d=document.createElement('div');d.className='card';d.dataset.c='edu';
+  d.innerHTML='<button class="del-btn" onclick="delCard(this)">✕ Remove</button><div class="card-title" data-editable onclick="ef(this)">Degree Title — Field</div><div class="card-subtitle" data-editable onclick="ef(this)">University, Country</div><div class="card-meta"><span class="meta-badge meta-gpa" data-editable onclick="ef(this)">GPA: X.XX / 4.00</span><span class="meta-badge meta-year" data-editable onclick="ef(this)">Session: XXXX</span></div>';
+  document.getElementById('eduList').appendChild(d);showToast('Education added — click to edit.');
+}
+
+function addPub(cid,scls,stxt){
+  const d=document.createElement('div');
+  d.className='pub-card'+(cid==='pubRev'?' review':'');d.dataset.c='pub';
+  d.innerHTML='<button class="del-btn" onclick="delCard(this)">✕ Remove</button><div class="pub-number">New Publication</div><div class="pub-title" data-editable onclick="ef(this)">Paper Title</div><div class="pub-journal" data-editable onclick="ef(this)">Journal Name, Year</div><div class="pub-actions"><span class="pub-status '+scls+'">'+stxt+'</span><span class="pdf-holder"></span><button class="pdf-upload-btn" onclick="uploadPDF(this)">📎 Attach PDF</button><input type="file" accept="application/pdf" style="display:none" onchange="attachPDF(event,this)"/></div>';
+  document.getElementById(cid).appendChild(d);showToast('Publication added — click to edit.');
+}
+
+function addInterest(){
+  const t=prompt('Research interest:');if(!t)return;
+  const d=document.createElement('div');d.className='interest-tag';
+  d.innerHTML='<button class="tag-del" onclick="this.parentElement.remove()">✕</button><span data-editable onclick="ef(this)">'+t+'</span>';
+  document.getElementById('intGrid').appendChild(d);
+}
+
+function addLI(id){
+  const t=prompt('Course name:');if(!t)return;
+  const li=document.createElement('li');li.dataset.editable='';li.onclick=function(){ef(this);};li.textContent=t;
+  document.getElementById(id).appendChild(li);
+}
+
+function addExp(){
+  const d=document.createElement('div');d.className='card';d.dataset.c='exp';d.style.marginTop='1rem';
+  d.innerHTML='<button class="del-btn" onclick="delCard(this)">✕ Remove</button><div class="card-title" data-editable onclick="ef(this)">Position Title</div><div class="card-subtitle" data-editable onclick="ef(this)">Organization | Start – End</div><ul class="card-bullets"><li data-editable onclick="ef(this)">Key responsibility.</li></ul>';
+  document.getElementById('expList').appendChild(d);showToast('Experience added — click to edit.');
+}
+
+function addRef(){
+  const d=document.createElement('div');d.className='ref-card';d.dataset.c='ref';
+  d.innerHTML='<button class="del-btn" onclick="delCard(this)">✕ Remove</button><div class="ref-name" data-editable onclick="ef(this)">Professor Name</div><div class="ref-role" data-editable onclick="ef(this)">Role, Department, University</div><div class="ref-quote" data-editable onclick="ef(this)">"Reference quote here."</div>';
+  document.getElementById('refList').appendChild(d);showToast('Reference added — click to edit.');
+}
+
+function renderDiary(){
+  const list=document.getElementById('diaryList');
+  list.innerHTML='';
+  const visible=isAdmin?diaryEntries:diaryEntries.filter(e=>!e.priv);
+  if(visible.length===0){list.innerHTML='<p style="color:var(--muted);font-size:0.9rem">'+(isAdmin?'No diary entries yet. Click "+ Write New Diary Entry" to start.':'No public diary entries yet.')+'</p>';return;}
+  visible.slice().reverse().forEach(entry=>{
+    const realIdx=diaryEntries.indexOf(entry);
+    const mood=MOODS.find(m=>m.val===entry.mood)||MOODS[4];
+    const d=document.createElement('div');d.className='diary-card';
+    d.innerHTML=(isAdmin&&editMode?'<button class="del-btn" style="display:inline-block" onclick="event.stopPropagation();deleteDiary('+realIdx+')">✕</button>':'')+'<div class="diary-date">'+entry.date+'</div><div class="diary-title">'+entry.title+'</div><div class="diary-preview">'+entry.body+'</div><div style="margin-top:0.75rem;display:flex;align-items:center;gap:0.5rem;flex-wrap:wrap"><span class="diary-mood '+mood.cls+'">'+mood.label+'</span>'+(entry.priv?'<span class="diary-private-badge">🔒 Private</span>':'<span class="diary-public-badge">🌐 Public</span>')+(isAdmin?'<button onclick="event.stopPropagation();editDiary('+realIdx+')" style="margin-left:auto;background:none;border:1px solid var(--border);border-radius:6px;padding:0.2rem 0.6rem;font-size:0.75rem;cursor:pointer;font-family:inherit">✏️ Edit</button>':'')+'</div>';
+    d.addEventListener('click',()=>openDiary(realIdx));
+    list.appendChild(d);
+  });
+}
+
+function openDiary(idx){
+  const e=diaryEntries[idx];if(e.priv&&!isAdmin)return;
+  document.getElementById('drDate').textContent=e.date;
+  document.getElementById('drTitle').textContent=e.title;
+  document.getElementById('drBody').textContent=e.body;
+  document.getElementById('diaryReader').classList.remove('hidden');
+}
+function closeDiary(){document.getElementById('diaryReader').classList.add('hidden');}
+document.getElementById('diaryReader').addEventListener('click',e=>{if(e.target===document.getElementById('diaryReader'))closeDiary();});
+
+function openNewDiary(){showDiaryForm(null);}
+function editDiary(idx){showDiaryForm(idx);}
+
+function showDiaryForm(idx){
+  const entry=idx!==null?diaryEntries[idx]:null;
+  const moodOpts=MOODS.map(m=>'<option value="'+m.val+'"'+(entry&&entry.mood===m.val?' selected':'')+'>'+m.label+'</option>').join('');
+  document.getElementById('mTitle').textContent=entry?'Edit Diary Entry':'New Diary Entry';
+  document.getElementById('mFields').innerHTML='<div class="mf"><label>Date</label><input type="date" id="mv_date" value="'+(entry?entry.date:new Date().toISOString().split("T")[0])+'"/></div><div class="mf"><label>Title</label><input type="text" id="mv_title" value="'+(entry?entry.title.replace(/"/g,"&quot;"):"")+'" placeholder="What\'s on your mind?"/></div><div class="mf"><label>Your Entry</label><textarea id="mv_body" rows="7" placeholder="Write your thoughts, reflections, research notes...">'+(entry?entry.body:'')+'</textarea></div><div class="mf"><label>Mood</label><select id="mv_mood">'+moodOpts+'</select></div><div class="mf"><label style="display:flex;align-items:center;gap:0.5rem;cursor:pointer"><input type="checkbox" id="mv_priv" '+(entry&&entry.priv?'checked':'')+' style="width:auto;margin:0"/> Keep this entry private (hidden from visitors)</label></div>';
+  document.getElementById('editModal').classList.remove('hidden');
+  curEl={isDiary:true,idx};
+  setTimeout(()=>document.getElementById('mv_title').focus(),50);
+}
+
+function deleteDiary(idx){if(confirm('Delete this diary entry?')){diaryEntries.splice(idx,1);renderDiary();}}
+
+function saveDownload(){
+  const clone=document.documentElement.cloneNode(true);
+  clone.querySelector('#loginOverlay')?.remove();
+  clone.querySelector('#editModal')?.remove();
+  clone.querySelector('#adminBar')?.remove();
+  clone.querySelector('#toast')?.remove();
+  clone.querySelector('#diaryReader')?.remove();
+  clone.querySelectorAll('[data-editable]').forEach(el=>{el.removeAttribute('data-editable');el.removeAttribute('onclick');});
+  clone.querySelectorAll('.del-btn,.add-btn,.tag-del,.photo-btn,.pdf-upload-btn').forEach(el=>el.remove());
+  clone.querySelectorAll('input[type=file]').forEach(el=>el.remove());
+  clone.querySelector('script')?.remove();
+  const publicDiary=diaryEntries.filter(e=>!e.priv);
+  const dl=clone.querySelector('#diaryList');
+  if(dl){
+    if(publicDiary.length===0){dl.innerHTML='<p style="color:#64748b;font-size:0.9rem">No public diary entries yet.</p>';}
+    else{dl.innerHTML=publicDiary.slice().reverse().map(e=>{const m=MOODS.find(x=>x.val===e.mood)||MOODS[4];return '<div class="diary-card" style="cursor:default"><div class="diary-date">'+e.date+'</div><div class="diary-title">'+e.title+'</div><div class="diary-preview">'+e.body+'</div><div style="margin-top:0.75rem"><span class="diary-mood '+m.cls+'">'+m.label+'</span><span class="diary-public-badge" style="margin-left:0.5rem">🌐 Public</span></div></div>';}).join('');}
+  }
+  clone.querySelector('#diaryAddBtn')?.remove();
+  const html='<!DOCTYPE html>\n'+clone.outerHTML;
+  const blob=new Blob([html],{type:'text/html'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='index.html';a.click();
+  showToast('Downloaded! Upload to GitHub to update your live site.');
+}
+
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),4500);}
+
+renderDiary();
+</script>
 </body>
 </html>
