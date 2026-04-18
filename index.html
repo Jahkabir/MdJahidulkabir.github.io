@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Md Jahidul Kabir | Finance Researcher</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --primary: #1a3a5c;
+      --accent: #2563eb;
+      --accent-light: #dbeafe;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --bg: #f8fafc;
+      --white: #ffffff;
+      --green: #059669;
+      --amber: #d97706;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; color: var(--text); background: var(--bg); line-height: 1.7; }
+
+    /* NAV */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--white); border-bottom: 1px solid var(--border);
+      padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .nav-brand { font-weight: 700; font-size: 1rem; color: var(--primary); text-decoration: none; }
+    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
+    .nav-links a { text-decoration: none; font-size: 0.875rem; color: var(--muted); font-weight: 500; transition: color 0.2s; }
+    .nav-links a:hover { color: var(--accent); }
+    .nav-toggle { display: none; background: none; border: none; cursor: pointer; font-size: 1.4rem; color: var(--primary); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #1a3a5c 0%, #1e4d8c 60%, #2563eb 100%);
+      color: white; padding: 5rem 2rem 4rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .hero-inner {
+      max-width: 900px; width: 100%;
+      display: flex; align-items: center; gap: 3rem;
+    }
+    .avatar {
+      width: 140px; height: 140px; border-radius: 50%;
+      background: rgba(255,255,255,0.15);
+      border: 3px solid rgba(255,255,255,0.4);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 3rem; font-weight: 700; color: white;
+      flex-shrink: 0;
+    }
+    .hero-text h1 { font-size: 2.2rem; font-weight: 700; margin-bottom: 0.4rem; }
+    .hero-text .subtitle { font-size: 1.05rem; opacity: 0.85; margin-bottom: 1rem; }
+    .hero-text .institution { font-size: 0.9rem; opacity: 0.7; margin-bottom: 1.5rem; }
+    .hero-badges { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+    .badge {
+      padding: 0.3rem 0.75rem; border-radius: 999px;
+      background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.3);
+      font-size: 0.8rem; font-weight: 500;
+    }
+    .hero-actions { display: flex; gap: 0.75rem; margin-top: 1.5rem; flex-wrap: wrap; }
+    .btn {
+      padding: 0.55rem 1.25rem; border-radius: 8px; font-size: 0.875rem;
+      font-weight: 600; text-decoration: none; display: inline-block; transition: all 0.2s; cursor: pointer;
+    }
+    .btn-white { background: white; color: var(--accent); border: 2px solid white; }
+    .btn-white:hover { background: transparent; color: white; }
+    .btn-outline { background: transparent; color: white; border: 2px solid rgba(255,255,255,0.5); }
+    .btn-outline:hover { background: rgba(255,255,255,0.15); border-color: white; }
+
+    /* SECTIONS */
+    section { max-width: 900px; margin: 0 auto; padding: 4rem 2rem; }
+    .section-title {
+      font-size: 1.4rem; font-weight: 700; color: var(--primary);
+      margin-bottom: 2rem; padding-bottom: 0.75rem;
+      border-bottom: 3px solid var(--accent-light);
+      display: flex; align-items: center; gap: 0.5rem;
+    }
+    .section-title span { font-size: 1.3rem; }
+
+    /* ABOUT */
+    .about-text { font-size: 1rem; color: var(--text); line-height: 1.8; }
+
+    /* CARDS */
+    .card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+    .card-title { font-size: 1rem; font-weight: 600; color: var(--primary); margin-bottom: 0.25rem; }
+    .card-subtitle { font-size: 0.875rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .card-meta { display: flex; gap: 1rem; align-items: center; flex-wrap: wrap; }
+    .meta-badge {
+      padding: 0.2rem 0.6rem; border-radius: 6px; font-size: 0.78rem; font-weight: 600;
+    }
+    .meta-gpa { background: #dcfce7; color: #15803d; }
+    .meta-year { background: var(--accent-light); color: var(--accent); }
+    .card-bullets { margin-top: 0.75rem; padding-left: 1.25rem; font-size: 0.9rem; color: var(--muted); }
+    .card-bullets li { margin-bottom: 0.3rem; }
+
+    /* RESEARCH */
+    .pub-card {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem 1.5rem;
+      margin-bottom: 1rem;
+      border-left: 4px solid var(--accent);
+    }
+    .pub-card.under-review { border-left-color: var(--amber); }
+    .pub-number { font-size: 0.78rem; font-weight: 700; color: var(--accent); margin-bottom: 0.3rem; }
+    .pub-card.under-review .pub-number { color: var(--amber); }
+    .pub-title { font-size: 0.95rem; font-weight: 600; color: var(--text); margin-bottom: 0.4rem; line-height: 1.5; }
+    .pub-journal { font-size: 0.85rem; color: var(--muted); font-style: italic; }
+    .pub-status {
+      display: inline-block; margin-top: 0.5rem;
+      padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.75rem; font-weight: 600;
+    }
+    .status-published { background: #dcfce7; color: #15803d; }
+    .status-review { background: #fef3c7; color: #92400e; }
+    .status-submitted { background: #e0f2fe; color: #075985; }
+
+    /* INTERESTS GRID */
+    .interests-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 0.75rem;
+    }
+    .interest-tag {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 10px; padding: 0.75rem 1rem;
+      font-size: 0.875rem; font-weight: 500; color: var(--primary);
+      text-align: center;
+    }
+
+    /* SKILLS */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1.25rem; }
+    .skill-group { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+    .skill-group h4 { font-size: 0.875rem; font-weight: 600; color: var(--accent); margin-bottom: 0.75rem; }
+    .skill-group ul { list-style: none; }
+    .skill-group li { font-size: 0.875rem; color: var(--text); padding: 0.2rem 0; }
+    .skill-group li::before { content: "▸ "; color: var(--accent); }
+
+    /* TEACHING */
+    .teaching-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .teaching-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.25rem; }
+    .teaching-card h4 { font-size: 0.9rem; font-weight: 600; color: var(--primary); margin-bottom: 0.75rem; }
+    .teaching-card ul { list-style: none; }
+    .teaching-card li { font-size: 0.875rem; color: var(--text); padding: 0.25rem 0; border-bottom: 1px solid var(--border); }
+    .teaching-card li:last-child { border-bottom: none; }
+
+    /* CONTACT */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 1rem; }
+    .contact-item {
+      background: var(--white); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.25rem;
+      display: flex; flex-direction: column; gap: 0.4rem;
+    }
+    .contact-label { font-size: 0.75rem; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; }
+    .contact-value { font-size: 0.9rem; color: var(--text); font-weight: 500; word-break: break-all; }
+    .contact-value a { color: var(--accent); text-decoration: none; }
+    .contact-value a:hover { text-decoration: underline; }
+
+    /* REFS */
+    .refs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .ref-card { background: var(--white); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; }
+    .ref-name { font-size: 1rem; font-weight: 600; color: var(--primary); margin-bottom: 0.2rem; }
+    .ref-role { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.75rem; }
+    .ref-quote { font-size: 0.875rem; color: var(--text); font-style: italic; line-height: 1.6; border-left: 3px solid var(--accent-light); padding-left: 0.75rem; }
+
+    /* FOOTER */
+    footer { background: var(--primary); color: rgba(255,255,255,0.7); text-align: center; padding: 2rem; font-size: 0.875rem; }
+    footer a { color: rgba(255,255,255,0.9); }
+
+    /* DIVIDER */
+    .section-divider { border: none; border-top: 1px solid var(--border); }
+
+    /* MOBILE */
+    @media (max-width: 680px) {
+      .hero-inner { flex-direction: column; text-align: center; gap: 1.5rem; }
+      .hero-badges { justify-content: center; }
+      .hero-actions { justify-content: center; }
+      .hero-text h1 { font-size: 1.7rem; }
+      .teaching-grid, .refs-grid { grid-template-columns: 1fr; }
+      nav { padding: 0 1rem; }
+      .nav-links { display: none; }
+      .nav-toggle { display: block; }
+      .nav-links.open { display: flex; flex-direction: column; position: absolute; top: 60px; left: 0; right: 0; background: white; border-bottom: 1px solid var(--border); padding: 1rem 1.5rem; gap: 1rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-brand">Md Jahidul Kabir</a>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#research">Research</a></li>
+    <li><a href="#teaching">Teaching</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-toggle" onclick="document.getElementById('navLinks').classList.toggle('open')">☰</button>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <div class="avatar">MJ</div>
+    <div class="hero-text">
+      <h1>Md Jahidul Kabir</h1>
+      <div class="subtitle">Finance Researcher &nbsp;|&nbsp; Prospective Lecturer</div>
+      <div class="institution">Jagannath University, Dhaka, Bangladesh</div>
+      <div class="hero-badges">
+        <span class="badge">Islamic Finance</span>
+        <span class="badge">Capital Markets</span>
+        <span class="badge">Econometrics</span>
+        <span class="badge">Fintech</span>
+        <span class="badge">Corporate Governance</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-white">Contact Me</a>
+        <a href="#research" class="btn btn-outline">View Research</a>
+        <a href="CV_Md_Jahidul_Kabir.pdf" download class="btn btn-outline">Download CV</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <h2 class="section-title"><span>📋</span> About Me</h2>
+  <p class="about-text">
+    I am a finance academic with strong foundations in quantitative research, Islamic finance, and emerging market analysis. My MBA thesis investigated how macroeconomic variables shape Islamic equity performance across OIC Asian markets (2016–2023), positioning me at the intersection of conventional and Shari'ah-compliant financial systems.
+  </p>
+  <p class="about-text" style="margin-top: 1rem;">
+    I have authored and co-authored several peer-reviewed and submitted articles covering capital market anomalies, corporate governance, financial inclusion, and fintech. I am committed to evidence-based pedagogy, integrating econometric software (STATA, SPSS, EViews) into teaching to bridge theory and practice. I am actively seeking a Lecturer position where I can contribute to curriculum development, mentor undergraduate and postgraduate students, and advance scholarly output in finance.
+  </p>
+</section>
+
+<hr class="section-divider">
+
+<!-- EDUCATION -->
+<section id="education">
+  <h2 class="section-title"><span>🎓</span> Education</h2>
+
+  <div class="card">
+    <div class="card-title">Master of Business Administration (MBA) — Finance</div>
+    <div class="card-subtitle">Jagannath University, Dhaka, Bangladesh</div>
+    <div class="card-meta">
+      <span class="meta-badge meta-gpa">GPA: 3.92 / 4.00</span>
+      <span class="meta-badge meta-year">Session: 2022–23 &nbsp;|&nbsp; Credits: 39</span>
+    </div>
+    <ul class="card-bullets">
+      <li><strong>Thesis:</strong> "Balancing Growth and Stability: How Macroeconomic Drivers Shape Islamic Equity Performance in OIC's Asian Markets (2016–2023)"</li>
+      <li>Applied panel data econometrics and time-series regression on cross-country Islamic equity indices.</li>
+      <li>Examined GDP growth, inflation, exchange rate, and interest rate dynamics.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Bachelor of Business Administration (BBA) — Finance</div>
+    <div class="card-subtitle">Jagannath University, Dhaka, Bangladesh</div>
+    <div class="card-meta">
+      <span class="meta-badge meta-gpa">GPA: 3.88 / 4.00</span>
+      <span class="meta-badge meta-year">Session: 2018–19 &nbsp;|&nbsp; Credits: 132</span>
+    </div>
+    <ul class="card-bullets">
+      <li>Coursework: Corporate Finance, Investment Analysis, Financial Markets, International Finance, Financial Econometrics, and Banking.</li>
+      <li>Served as Class Representative — demonstrating leadership and peer facilitation.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Higher Secondary Certificate (HSC) — Business Studies</div>
+    <div class="card-subtitle">Dhaka Board</div>
+    <div class="card-meta">
+      <span class="meta-badge meta-gpa">GPA: 5.00 / 5.00 (A+)</span>
+      <span class="meta-badge meta-year">Session: 2017–2018 &nbsp;|&nbsp; Board Scholarship</span>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">Secondary School Certificate (SSC) — Business Studies</div>
+    <div class="card-subtitle">Comilla Board</div>
+    <div class="card-meta">
+      <span class="meta-badge meta-gpa">GPA: 4.94 / 5.00</span>
+      <span class="meta-badge meta-year">Session: 2015–2016 &nbsp;|&nbsp; Board Scholarship</span>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- RESEARCH -->
+<section id="research">
+  <h2 class="section-title"><span>📄</span> Research Publications</h2>
+
+  <h3 style="font-size:0.9rem; font-weight:600; color:var(--green); margin-bottom:0.75rem; text-transform:uppercase; letter-spacing:0.05em;">Published</h3>
+
+  <div class="pub-card">
+    <div class="pub-number">Publication #1</div>
+    <div class="pub-title">Analysing day-of-the-week effects: A study of stock market performance in Bangladesh</div>
+    <div class="pub-journal">The Cost and Management, Institute of Cost and Management Accountants of Bangladesh (ICMAB), 2024</div>
+    <span class="pub-status status-published">✓ Peer-Reviewed &amp; Published</span>
+  </div>
+
+  <h3 style="font-size:0.9rem; font-weight:600; color:var(--amber); margin:1.5rem 0 0.75rem; text-transform:uppercase; letter-spacing:0.05em;">Under Review / Submitted</h3>
+
+  <div class="pub-card under-review">
+    <div class="pub-number">Publication #2</div>
+    <div class="pub-title">The role of board characteristics in enhancing ROA: An analysis of Bangladesh's listed ceramic firms</div>
+    <div class="pub-journal">Submitted to The Cost and Management (ICMAB)</div>
+    <span class="pub-status status-review">⏳ Under Review</span>
+  </div>
+
+  <div class="pub-card under-review">
+    <div class="pub-number">Publication #3</div>
+    <div class="pub-title">Mobile Banking Adoption and Bank Profitability: Breadth, Depth, and the Mediating Role of Financial Inclusion in Bangladesh</div>
+    <div class="pub-journal">Submitted to Banks and Bank Systems (LLC "Consulting Publishing Company 'Business Perspectives'")</div>
+    <span class="pub-status status-submitted">📤 Submitted</span>
+  </div>
+
+  <h3 style="font-size:0.9rem; font-weight:600; color:var(--primary); margin:2rem 0 0.75rem; text-transform:uppercase; letter-spacing:0.05em;">Research Interests</h3>
+  <div class="interests-grid">
+    <div class="interest-tag">Islamic &amp; Sustainable Finance</div>
+    <div class="interest-tag">Behavioural Finance</div>
+    <div class="interest-tag">Financial Technology (Fintech)</div>
+    <div class="interest-tag">Capital Market Anomalies</div>
+    <div class="interest-tag">Corporate Governance</div>
+    <div class="interest-tag">Financial Inclusion</div>
+    <div class="interest-tag">Emerging Market Finance</div>
+    <div class="interest-tag">Macroeconomic Policy</div>
+    <div class="interest-tag">Corporate Finance</div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- TEACHING -->
+<section id="teaching">
+  <h2 class="section-title"><span>📚</span> Teaching Competencies</h2>
+  <div class="teaching-grid">
+    <div class="teaching-card">
+      <h4>Undergraduate — Ready to Teach</h4>
+      <ul>
+        <li>Principles of Finance</li>
+        <li>Corporate Finance</li>
+        <li>Financial Markets &amp; Institutions</li>
+        <li>Banking &amp; Financial Services</li>
+        <li>Investment Analysis &amp; Portfolio Mgmt</li>
+        <li>Business Statistics</li>
+      </ul>
+    </div>
+    <div class="teaching-card">
+      <h4>Postgraduate — Ready to Teach</h4>
+      <ul>
+        <li>Advanced Corporate Finance</li>
+        <li>Research Methods in Finance</li>
+        <li>Islamic Finance &amp; Banking</li>
+        <li>Financial Econometrics</li>
+        <li>Sustainable &amp; ESG Finance</li>
+        <li>Fintech &amp; Digital Banking</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1.5rem;">
+    <div class="card-title">Intern — Banking Operations</div>
+    <div class="card-subtitle">Janata Bank PLC, Mugda Branch, Dhaka &nbsp;|&nbsp; Dec 2023 – Feb 2024</div>
+    <ul class="card-bullets">
+      <li>Supported retail banking operations including account management, loan processing, and transaction verification.</li>
+      <li>Gained practical exposure to banking compliance, regulatory frameworks, and customer service procedures.</li>
+      <li>Applied academic knowledge of financial instruments to real-world banking contexts.</li>
+    </ul>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <h2 class="section-title"><span>🛠</span> Technical Skills</h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <h4>Econometric Software</h4>
+      <ul>
+        <li>STATA</li>
+        <li>EViews</li>
+        <li>SPSS</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h4>Simulation Tools</h4>
+      <ul>
+        <li>Oracle Crystal Ball</li>
+        <li>Monte Carlo Simulation</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h4>Office Productivity</h4>
+      <ul>
+        <li>Microsoft Office Suite</li>
+        <li>Google Workspace</li>
+        <li>Excel (Advanced)</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h4>Research Methods</h4>
+      <ul>
+        <li>Panel Data Analysis</li>
+        <li>Time-Series Econometrics</li>
+        <li>Survey Design</li>
+        <li>Regression Analysis</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h4>Academic Writing</h4>
+      <ul>
+        <li>Journal Manuscript Prep</li>
+        <li>APA &amp; AMA Citation</li>
+        <li>Literature Review</li>
+        <li>Research Proposals</li>
+      </ul>
+    </div>
+    <div class="skill-group">
+      <h4>Languages</h4>
+      <ul>
+        <li>Bangla — Native</li>
+        <li>English — C2 Proficient</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- REFERENCES -->
+<section id="references">
+  <h2 class="section-title"><span>🏅</span> Academic References</h2>
+  <div class="refs-grid">
+    <div class="ref-card">
+      <div class="ref-name">Dr. Mohammad Monzur Morshed Bhuiya</div>
+      <div class="ref-role">Professor (Grade-II), Department of Finance<br>Jagannath University, Dhaka</div>
+      <div class="ref-quote">"He has consistently demonstrated strong academic performance and a keen interest in financial research. His leadership and commitment to learning are truly commendable."</div>
+    </div>
+    <div class="ref-card">
+      <div class="ref-name">Roushanara Islam</div>
+      <div class="ref-role">Associate Professor, Department of Finance<br>Jagannath University, Dhaka</div>
+      <div class="ref-quote">"His research mindset and disciplined approach set him apart from his peers. He will be a valuable asset in any academic or professional setting he joins."</div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <h2 class="section-title"><span>📬</span> Contact</h2>
+  <div class="contact-grid">
+    <div class="contact-item">
+      <div class="contact-label">Email</div>
+      <div class="contact-value"><a href="mailto:mdjahidulkabir38@gmail.com">mdjahidulkabir38@gmail.com</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">Phone (Mobile)</div>
+      <div class="contact-value"><a href="tel:+8801850471338">+880 1850471338</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">LinkedIn</div>
+      <div class="contact-value"><a href="https://linkedin.com/in/md-jahidul-kabir" target="_blank">linkedin.com/in/md-jahidul-kabir</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">ResearchGate</div>
+      <div class="contact-value"><a href="https://researchgate.net/profile/Md-Kabir-134" target="_blank">researchgate.net/profile/Md-Kabir-134</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">ORCID</div>
+      <div class="contact-value"><a href="https://orcid.org/0009-0004-8089-8697" target="_blank">0009-0004-8089-8697</a></div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-label">Address</div>
+      <div class="contact-value">Commisional Road, Mugda, Dhaka 1214, Bangladesh</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Md Jahidul Kabir &nbsp;|&nbsp; Finance Researcher, Jagannath University</p>
+  <p style="margin-top:0.4rem; font-size:0.8rem;">Dhaka, Bangladesh &nbsp;·&nbsp; <a href="mailto:mdjahidulkabir38@gmail.com">mdjahidulkabir38@gmail.com</a></p>
+</footer>
+
+</body>
+</html>
